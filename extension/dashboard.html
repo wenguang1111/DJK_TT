@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TT-Analyse</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">TT</div>
+        <div>
+          <h1 id="title">TT-Analyse</h1>
+          <p id="subtitle" class="muted">Noch keine Daten</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="stand">
+          <span id="stand" class="muted">–</span>
+          <span id="ttrPill" class="pill">TTR</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="withTtr" checked><span>TTR laden</span></label>
+        <button id="update" class="primary"><span class="btn-icon" aria-hidden="true">↻</span> Aktualisieren</button>
+      </div>
+    </div>
+    <div id="progress" class="progress" hidden>
+      <div class="wrap progress-inner">
+        <div class="bar"><div id="progressFill" class="fill"></div></div>
+        <span id="progressText" class="muted"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="permBox" class="banner" hidden>
+      <span>Die Erweiterung braucht Zugriff auf <b>www.mytischtennis.de</b>.</span>
+      <button id="grant">Zugriff erlauben</button>
+    </div>
+    <div id="banner" class="banner" hidden></div>
+
+    <div id="empty" class="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">🏓</div>
+      <h2>Noch keine Daten</h2>
+      <p class="muted">„Aktualisieren“ lädt Bilanzen, Spielplan und Gegner von click-TT.<br>
+        Für TTR-Werte vorher im selben Browser auf mytischtennis.de einloggen.</p>
+    </div>
+
+    <section id="secMeetings" hidden>
+      <div class="sec-head"><h2>Nächste Spiele</h2><span id="meetCount" class="muted"></span></div>
+      <div id="meetings" class="meetings"></div>
+    </section>
+
+    <section id="secPlayers" hidden>
+      <div class="sec-head">
+        <h2>Spieler – Saisonbilanz</h2>
+        <div id="teamTabs" class="tabs" role="tablist"></div>
+      </div>
+      <div class="tablewrap"><table id="players" class="grid"></table></div>
+      <p class="hint muted">Einsätze = Mannschaftskämpfe · Einzel/Doppel = gewonnen:verloren, über alle Mannschaften · Spaltenkopf klicken zum Sortieren</p>
+    </section>
+
+    <details class="debug">
+      <summary>Einstellungen &amp; Protokoll</summary>
+      <div class="settings">
+        <label>Verband <input id="assoc" size="7"></label>
+        <label>Vereinsnummer <input id="clubId" size="8"></label>
+        <label>Saison <input id="season" size="7" placeholder="auto"></label>
+        <button id="save">Speichern</button>
+        <button id="clearTtr">TTR-Cache leeren</button>
+      </div>
+      <h3>Protokoll</h3>
+      <pre id="log" class="log"></pre>
+      <h3>TTR-Erkennung</h3>
+      <p id="ttrPath" class="muted">–</p>
+      <pre id="portraitView" class="log"></pre>
+    </details>
+  </main>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

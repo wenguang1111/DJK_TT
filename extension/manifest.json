@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "DJK Ingolstadt – TT-Analyse",
+  "version": "0.1.0",
+  "description": "Bilanzen, nächste Gegner und TTR aus click-TT / myTischtennis für den eigenen Verein.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.mytischtennis.de/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "TT-Analyse öffnen"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "djk-tt-analyse@local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+.cookie
+cache/
+raw/
+out/
+__pycache__/
